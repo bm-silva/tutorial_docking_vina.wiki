@@ -1,3 +1,7 @@
+# Introdução
+
+Criado por [Lucianna Santos](http://lattes.cnpq.br/8201328048802169) e apresentado no congresso BSB 2021 e disponível [neste link](https://www.youtube.com/watch?v=Wz3xTJIrQnw).
+
 # Introdução ao Pymol
 
 **Menu de comandos**:
