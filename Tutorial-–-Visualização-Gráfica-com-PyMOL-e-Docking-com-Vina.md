@@ -389,3 +389,11 @@ align docked_ligante_ligand_01, ligante, cycles=0, transform=0
 </p>
 
 **OBS.**: A verificação de RMSD só pode ser feita quando temos um ligante cristal para comparar. Em um experimento de docking com ligantes novos esse parâmetro não pode ser calculado. Porém, as interações formadas entre proteína e ligante podem (e devem) ser analisadas e exploradas.
+
+14) Vamos analisar as interações intermoleculares entre essa e a enzima. Abra o ar-quivo do receptor. **Em File > Open** navegar até a pasta onde estão os arquivos. Selecione o arquivo **receptor.pdb**.
+
+Selecione **a pose** no menu de seleção. No menu **Actions (A)** da seleção, clique em: **Find – polar contacts – to any atoms**
+Alguma interação foi igual a vista entre ligante do cristal e receptor?
+Você pode fazer a mesma coisa para o ligante do cristal e mudar a cor no menu **Color (C)**.
+
+15) Salve (**File > Save Session**) como **Mpro_dock1.pse**. Feche o PyMOL.
