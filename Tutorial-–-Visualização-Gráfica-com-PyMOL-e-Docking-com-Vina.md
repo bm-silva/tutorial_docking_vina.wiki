@@ -201,3 +201,48 @@ Você deverá obter uma imagem semelhante à figura abaixo (se necessário, util
 <p align="center">
   <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem13.png" width="60%" height="60%"/>
 </p>
+
+11) Para melhorar a resolução da imagem, defina o tamanho da figura no momento de executar o comando ray:
+```
+ray
+```
+12) Salve a imagem com uma resolução específica:
+```
+png xey_chain_A.png, dpi=300
+```
+13) Salve a sessão do Pymol (File > Save Session) como Mpro _parte1.pse
+14) Vamos analisar as interações intermoleculares entre inibidor e enzima:
+
+Calcule as interações entre átomos polares do inibidor e a enzima ou moléculas de água.
+- Selecione o ligante no menu de seleção
+
+<p align="center">
+  <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem15.png" width="30%" height="30%"/>
+</p>
+
+No menu Actions (A) da seleção, clique em Find – polar contacts – to any atoms
+15) Meça a distância entre os átomos envolvidos em cada uma das interações intermoleculares.
+- Primeiro esconder a representação da estrutura 7L10_A clicando no nome no menu lateral.
+
+<p align="center">
+  <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem16.png" width="30%" height="30%"/>
+</p>
+
+- No Menu Wizard, clique em Measurement.
+Para medir as distâncias entre dois átomos, clique sucessivamente em cada um:
+
+<p align="center">
+  <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem17.png" width="50%" height="50%"/>
+</p>
+
+Para sair do menu Measurement, clicar em Done:
+
+<p align="center">
+  <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem18.png" width="30%" height="30%"/>
+</p>
+
+16) Vamos alterar as cores das linhas para visualizarmos melhor. Para isso, digite na linha de comando
+```
+set dash_color, black
+```
+17) Após medir todas as distâncias, clique em Done, no Menu Measurement, e salve como Mpro_dist.pse.
