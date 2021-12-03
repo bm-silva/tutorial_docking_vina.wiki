@@ -397,3 +397,55 @@ Alguma interação foi igual a vista entre ligante do cristal e receptor?
 Você pode fazer a mesma coisa para o ligante do cristal e mudar a cor no menu **Color (C)**.
 
 15) Salve (**File > Save Session**) como **Mpro_dock1.pse**. Feche o PyMOL.
+
+# Parte 3 – Cross-docking utilizando o Autodock Vina
+
+Continuando exemplos de atracamento molecular, vamos utilizar a metodologia de **cross-docking**. A metodologia consiste em tentar reproduzir a posição adquirida pelo ligante em uma estrutura cristalográfica diferente. Ou, trocar os ligantes de suas estruturas nativas para verificar se o programa consegue reproduzir a mesma pose em ambientes diferentes. Similar ao **re-docking**, também podemos comparar interações e o RMSD entre pose e posição cristalográfica do ligante.
+
+1) Abra o **PyMOL **e a estrutura **receptor.pdb**.
+2) Abra a estrutura **PDB 5R82**, um outro complexo da protease principal do SARS-CoV-2 com um fragmento de ligante:
+```
+fetch 5R82
+```
+3) Vamos alinhar as duas estruturas para as coordenadas do novo receptor coincidir com o **receptor.pdb**:
+```
+align 5R82, receptor
+```
+4) Como queremos apenas o receptor, vamos remover as águas e os ligantes. E adicionar hidrogênios:
+```
+remove resn hoh
+```
+```
+remove het
+```
+```
+h_add
+```
+5) Vamos salvar esse novo receptor em **File > Export Molecule**
+
+<p align="center">
+  <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem30.png" width="30%" height="30%"/>
+</p>
+
+Dar o nome de **novo_receptor** para a proteína.
+
+<p align="center">
+  <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem31.png" width="40%" height="40%"/>
+</p>
+
+6) Podemos então rodar no terminal (Do **Linux/MacOS**, dentro do container, não no PyMOL) a criação do PDBQT desse PDB:
+```
+pythonsh $mglscripts/prepare_receptor4.py r novo_receptor.pdb
+```
+Ao invés de criar um novo arquivo config.txt, vamos copiar o existente com um novo arquivo:
+```
+cp config.txt novo_c onfig.txt
+```
+
+Vamos editar apenas a linha de receptor desse novo arquivo de configuração:
+```
+vi novo_c onfig.txt
+```
+<p align="center">
+  <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem32.png" width="40%" height="40%"/>
+</p>
