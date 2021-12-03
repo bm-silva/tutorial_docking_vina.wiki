@@ -447,5 +447,30 @@ Vamos editar apenas a linha de receptor desse novo arquivo de configuração:
 vi novo_c onfig.txt
 ```
 <p align="center">
-  <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem32.png" width="40%" height="40%"/>
+  <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem32.png" width="70%" height="70%"/>
+</p>
+
+Lembrando que para entrar de modo de edição temos que digitar a **tecla I** (`-- INSERT --`). Modificar as linhas:
+
+* **receptor = receptor.pdbqt** para **receptor = novo_receptor.pdbqt**
+* **out = docked_ligante.pdbqt** para **out = novo_docked_ligante.pdbqt**
+* **log = docked.log** para **log = novo_docked.log**
+
+7) Depois de modificar os arquivos para não sobrescrever os anteriores podemos rodar o Vina:
+Sair de modo de edição com ESC e salvar com :wq.
+
+```
+vina config novo_ config.txt
+```
+
+<p align="center">
+  <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem33.png" width="30%" height="30%"/>
+</p>
+
+Notemos que o valor de score aumentou da pontuação de **-8.7 kcal/mol** para **-7.7 kcal/mol**. Portanto podemos esperar que a pose ou as interações alcançadas seja diferente do resultado anterior.
+
+8) Vamos voltar para o **PyMOL** e para verificar os resultados. Vamos abrir o arquivo** novo_docked_ligante.pdbqt**, junto com o ligante cristalográfico **ligante.pdb**.
+
+<p align="center">
+  <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem34.png" width="50%" height="50%"/>
 </p>
