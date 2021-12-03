@@ -495,3 +495,39 @@ align novo_docked_ligante_ligand_01, ligante, cycles=0, transform=0
 Podemos ver que o RMSD passa um pouco do corte de 2.0 Å, mostrando que para um novo ambiente o programa não teve muito sucesso em reproduzir a pose original.
 Porém, o cross-docking é uma avaliação mais complicada para o programa, pois com o receptor rígido se perde o efeito de encaixe induzido produzido pelo ligante no ambiente nativo.
 
+# Parte 4 – Triagem virtual com Autodock Vina
+
+Para essa parte do Tutorial, vamos fazer uma pequena triagem virtual com poucos compostos para exemplificar de forma rápida o processo. Porém, uma triagem precisa de no mínimo centenas de compostos. Existem muitas maneiras de escolher os compostos para fazer uma triagem. Os compostos podem ser originados do próprio laboratório, de catálogos disponíveis para compra, ou compostos já testados para outros fins. Com isso, a primeira etapa de uma triagem é escolher e preparar todos esses compostos de forma uniforme. Como normalmente são muitos compostos, se faz necessário a utilização de scripts de preparação ou de base de dados especializadas onde a estrutura 3D (ou 2D) do ligante pode ser baixada. Base de dados como ZINC15, PubChem e ChEMBL são muito utilizadas para esse propósito. Nesse exemplo vamos usar o ZINC15.
+
+1) Abra o **ZINC15** (https://zinc15.docking.org/)
+Em Catalogs, digitar FDA para buscar apenas compostos aprovados pelo U.S. Food and Drug Administration e clicar em Search:
+
+<p align="center">
+  <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem36.png" width="50%" height="50%"/>
+</p>
+
+Vai aparecer dois catálogos:
+
+<p align="center">
+  <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem37.png" width="50%" height="50%"/>
+</p>
+
+Vamos escolher e clicar no segundo DrugBank FDA Only.
+
+<p align="center">
+  <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem38.png" width="50%" height="50%"/>
+</p>
+
+No canto direito vamos clicar em Browse Substances:
+
+<p align="center">
+  <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem39.png" width="50%" height="50%"/>
+</p>
+
+Vamos escolher 3 substâncias e baixar cada uma delas.
+
+2) Podemos escolher **Aspirin (ZINC53)**, **Baclofen (ZINC61)** e **Dexbrompheniramine (ZINC96)**. Clique em cada uma das páginas e em **Available 3D Representations** clicar no ícone de **Download**:
+
+<p align="center">
+  <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem40.png" width="50%" height="50%"/>
+</p>
