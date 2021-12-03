@@ -474,3 +474,24 @@ Notemos que o valor de score aumentou da pontuação de **-8.7 kcal/mol** para *
 <p align="center">
   <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem34.png" width="50%" height="50%"/>
 </p>
+
+Olhando todos os resultados podemos ver que nenhuma das poses reproduziu a posição cristalográfica. Apesar, do composto terem docado em uma posição muito próxima, as poses de melhor pontuação estão invertidas.
+
+9) Vamos voltar ao **TERMINAL**, ou seja, fora do **PyMOL** para separar cada uma das poses com o programa **vina_split** e calcular o RMSD:
+```
+vina_split input novo_docked_ligante.pdbqt
+```
+
+Vamos abrir os arquivos **ligante.pdbqt** e o arquivo **novo_docked_ligante_ligand_01.pdbqt** no **PyMOL**. Podemos utilizar o seguinte comando:
+
+```
+align novo_docked_ligante_ligand_01, ligante, cycles=0, transform=0
+```
+
+<p align="center">
+  <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem35.png" width="50%" height="50%"/>
+</p>
+
+Podemos ver que o RMSD passa um pouco do corte de 2.0 Å, mostrando que para um novo ambiente o programa não teve muito sucesso em reproduzir a pose original.
+Porém, o cross-docking é uma avaliação mais complicada para o programa, pois com o receptor rígido se perde o efeito de encaixe induzido produzido pelo ligante no ambiente nativo.
+
