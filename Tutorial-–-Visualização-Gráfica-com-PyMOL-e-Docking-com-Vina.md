@@ -531,3 +531,84 @@ Vamos escolher 3 substâncias e baixar cada uma delas.
 <p align="center">
   <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem40.png" width="50%" height="50%"/>
 </p>
+
+Clique em **Mol2**. Os arquivos baixados vão estar no formato **mol2.gz**, ou seja, compactados. Faça o download de todos os compostos escolhidos.
+**OBS.:** Talvez seja necessário dar permissão para o navegador baixar esses arquivos.
+
+3) Copie ou mova os arquivos para a pasta de trabalho utilizada nas etapas anteriores. E no terminal vamos descompactar os arquivos:
+
+```
+gunzip 166296378.mol2.gz
+```
+```
+gunzip 386595858.mol2.gz
+```
+```
+gunzip 563211153.mol2.gz
+```
+
+O arquivo **166296378.mol2** corresponde a **Aspirin (ZINC53)**, **386595858.mol2** é **Baclofen (ZINC61)** e **563211153.mol2** é o **Dexbrompheniramine (ZINC96)**.
+Vamos renomear para:
+
+```
+mv 166296378.mol2 ligante1.mol2
+```
+```
+mv 386595858.mol2 ligante2.mol2
+```
+```
+mv 563211153.mol2 ligante3.mol2
+```
+
+4) Vamos utilizar em nossa triagem o primeiro receptor preparado, o da estrutura **7L10**. Com isso, podemos copiar o arquivo de configuração para o **Vina** anterior e modificar apenas algumas linhas:
+
+```
+cp config.txt triagem.txt
+```
+
+Vamos retirar as linhas **ligand**, **out** e **log**. E modificar o **num_modes = 10** para **num_modes = 1**. Abra o arquivo com o vi, modifique e salve.
+
+
+5) Para essa versão do Vina, a triagem é feita composto a composto. Então, vamos criar um script que vai preparar os compostos selecionados (nesse caso apenas) e fazer o docagem com o **Vina**. Criamos um bash script:
+```
+bash vina_screen_local.sh
+```
+Esse script vai ler todos os ligantes e depois fazer o docking de cada um, colocando os resultados em uma pasta separada. Podemos digitar ou copiar as seguintes linhas:
+
+```
+#! /bin/bash
+
+minhapasta=$(pwd)	#recebe o caminho onde se econtram os arquivos e o script
+n=3			#numero de ligantes no arquivo de ligantes
+pythonsh='/programs/mgltools_x86_64Linux2_1.5.6/bin/python' #seta o python para rodar os scripts MGLTools
+for (( i=1;i<=n;i++ )); do
+	echo Preparando ligante $b
+	$pythonsh $mglscripts'/'prepare_ligand4.py -l ligante$i.mol2 -U ' ' #prepara cada ligante em pdbqt
+
+done
+
+#Faz o docking de cada um dos ligantes por vez e coloca o resultado em pastas com o nome dos ligantes
+
+for f in ligante*.pdbqt; do
+	b=`basename $f .pdbqt`
+	echo Processando ligante $b
+	mkdir -p $b
+	vina --config triagem.txt --ligand $f --out ${b}/out.pdbqt --log ${b}/log.txt
+done
+```
+
+Depois de salvo, podemos rodar o script com:
+
+```
+bash vina_screen_local.sh
+```
+
+**OBS.**: O script não está muito refinado (ou perfeito) então acabamos fazendo o docking do ligante.pdbqt junto. Um bom exercício é refazer esse último loop.
+
+6) Pronto. Notemos que todos os compostos novos alcançaram score abaixo do ligante cristalográfico de **~5.5 kcal/mol**. Podemos abrir cada um dos resultados no **PyMOL** junto com a estrutura do receptor (e o ligante cristalográfico para comparação) para ver a como eles foram posicionados e as interações formadas:
+
+<p align="center">
+  <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem41.png" width="50%" height="50%"/>
+</p>
+
+**OBS.**: Como os compostos têm o mesmo nome, eles são inseridos na mesma representação no PyMOL (mais uma coisa a melhorar no script).
