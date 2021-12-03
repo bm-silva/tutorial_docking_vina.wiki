@@ -150,7 +150,7 @@ hide wire
 show cartoon
 ```
 8) Crie um objeto contendo apenas o inibidor da cadeia A e um contendo esse mesmo inibidor e as moléculas de água ou resíduos de proteína a no máximo 6 Å de distância do composto.
-* para extrair um objeto nomeado ligante, contendo a molécula nomeada STC no aquivo PDB:
+* para extrair um objeto nomeado **ligante**, contendo a molécula nomeada STC no aquivo PDB:
 ```
 extract ligante, resn XEY and chain A
 ```
@@ -160,7 +160,7 @@ show sticks, ligante
 ```
 util.cbam ligante
 ```
-* a partir do objeto anteriormente criado (ligante), para criar um objeto nomeado sitio_ligante, que contenha o objeto anterior e todos os átomos a até 6 Å de distância dos átomos contidos neste objeto:
+* a partir do objeto anteriormente criado (**ligante**), para criar um objeto nomeado **sitio_ligante**, que contenha o objeto anterior e todos os átomos a até 6 Å de distância dos átomos contidos neste objeto:
 ```
 create sitio_ligante, ligante around 6
 ```
@@ -210,7 +210,7 @@ ray
 ```
 png xey_chain_A.png, dpi=300
 ```
-13) Salve a sessão do Pymol (File > Save Session) como Mpro _parte1.pse
+13) Salve a sessão do Pymol (**File** > **Save Session**) como Mpro _parte1.pse
 14) Vamos analisar as interações intermoleculares entre inibidor e enzima:
 
 Calcule as interações entre átomos polares do inibidor e a enzima ou moléculas de água.
@@ -220,7 +220,7 @@ Calcule as interações entre átomos polares do inibidor e a enzima ou molécul
   <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem15.png" width="30%" height="30%"/>
 </p>
 
-No menu Actions (A) da seleção, clique em Find – polar contacts – to any atoms
+No menu **Actions (A)** da seleção, clique em **Find** – **polar contacts** – **to any atoms**
 15) Meça a distância entre os átomos envolvidos em cada uma das interações intermoleculares.
 - Primeiro esconder a representação da estrutura 7L10_A clicando no nome no menu lateral.
 
@@ -228,14 +228,14 @@ No menu Actions (A) da seleção, clique em Find – polar contacts – to any a
   <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem16.png" width="30%" height="30%"/>
 </p>
 
-- No Menu Wizard, clique em Measurement.
+- No **Menu Wizard**, clique em **Measurement**.
 Para medir as distâncias entre dois átomos, clique sucessivamente em cada um:
 
 <p align="center">
   <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem17.png" width="50%" height="50%"/>
 </p>
 
-Para sair do menu Measurement, clicar em Done:
+Para sair do menu **Measurement**, clicar em **Done**:
 
 <p align="center">
   <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem18.png" width="30%" height="30%"/>
@@ -246,3 +246,146 @@ Para sair do menu Measurement, clicar em Done:
 set dash_color, black
 ```
 17) Após medir todas as distâncias, clique em Done, no Menu Measurement, e salve como Mpro_dist.pse.
+
+# Parte 2 - Re-docking utilizando o Autodock Vina
+
+Vamos inicialmente utilizar a metodologia de reprodução de pose, chamada também de **re-docking**. A metodologia consiste em tentar reproduzir a posição adquirida pelo ligante na estrutura cristalográfica utilizando o programa de atracamento. Portanto, obtemos uma validação do protocolo e um teste do algoritmo de atracamento para o caso da proteína estudada. Ao final, podemos comparar interações e o RMSD entre pose e posição cristalográfica do ligante.
+1) Adicione hidrogênios (Estruturas PDB originadas de cristalografia normalmente não possuem hidrogênios).
+```
+h_add
+```
+**OBS.**: Para simplificar o tutorial as protonações dos resíduos ASP, CYS, HIS, LYS, e TYR, não foram exploradas. O correto é buscar na literatura a protonação correta para o pH de ativada ou utilizar um programa/servidor de predição com o PROPKA (https://github.com/jensengroup/propka) ou H++ (http://biophysics.cs.vt.edu/).
+2) Para o atracamento vamos primeiro remover as moléculas de água (em alguns casos podemos manter algumas moléculas de águas, mas essas moléculas precisam ser analisadas com cuidado):
+```
+remove resn hoh
+```
+3) Apesar da estrutura ativa ser o dímero, vamos trabalhar apenas com cadeia A. Vamos salvar arquivos separados para o **receptor** e para o **ligante**. Em **File** > **Export Molecule**
+
+<p align="center">
+  <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem19.png" width="30%" height="30%"/>
+</p>
+
+Dar o nome de **receptor** para a proteína.
+
+<p align="center">
+  <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem20.png" width="30%" height="30%"/>
+</p>
+
+Faça o mesmo para o **ligante**, salve como **ligante**.
+
+<p align="center">
+  <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem22.png" width="40%" height="40%"/>
+</p>
+
+4) O Vina não faz um pré-cálculo de Grid. Porém, uma demarcação da área de docking (sítio ativo ou até mesmo a proteína toda) precisa ser estabelecida. Como estamos usando uma estrutura que já possui o ligante podemos calcular o centro de massa do ligante para ser o centro da nossa Grid.
+```
+centerofmass ligante
+```
+
+<p align="center">
+  <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem23.png" width="40%" height="40%"/>
+</p>
+
+Anote esses números. Vamos utilizá-los logo adiante.
+5) Podemos fechar o PyMOL não vamos precisar dele para os próximos passos. A preparação para o docking será feita por linha de comando. Já que o programa de docking que vamos utilizar, Vina, foi projetado para não ter uma interface e com isso ser um programa mais leve.
+
+6) Para o docking com o Vina precisamos dos arquivos de entrada no formato PDBQT. Esse formato é uma adaptação do formato PDB. Nele além das coordenadas atômicas temos informação de carga e descrição dos átomos, específico para os programas Vina e Autodock4.
+Para criar o PDBQT do receptor basta:
+
+```
+pythonsh $mglscripts/prepare_receptor4.p y r receptor.pdb
+```
+
+* **pythonsh** é uma versão (antiga) compilada do python para o pacote **MGLTools**. O caminho dele é:
+`/programs/mgltools_x86_64Linux2_1.5.6/bin/python`
+* **$mglscripts** é um PATH criado para não precisar digitar todo o caminho até o script. O caminho é: `/programs/mgltools_x86_64Linux2_1.5.6/MGLToolsPckgs/AutoDockTools/Utilities24/prepare_receptor4.py`
+
+7) Para criar o PDBQT do ligante basta:
+
+```
+pythonsh mglscripts/prepare_ ligand 4.p y l ligante.pdb U ''
+```
+**OBS.**: -U '' pede para que o script mantenha todos os hidrogênios do ligante. Tirando essa _flag_, apenas os hidrogênios polares permaneceriam.
+
+8) O último arquivo de entrada necessário é o arquivo com os parâmetros do Vina. É um simples arquivo de texto (vamos chamar de config.txt) contendo os seguintes parâmetros:
+
+```
+receptor = receptor.pdbqt #Nome do arquivo PDBQT do receptor
+ligand = ligante.pdbqt #Nome do arquivo PDBQT do ligante
+center_x = 8.417 #Coordenada X do centro da caixa (aqui o centro do ligante)
+center_y = -0.06 #Coordenada Y do centro da caixa (aqui o centro do ligante)
+center_z = 22.273 #Coordenada Z do centro da caixa (aqui o centro do ligante)
+size_x = 25.00 #Tamanho da caixa para o eixo X
+size_y = 25.00 #Tamanho da caixa para o eixo Y
+size_z = 25.00 #Tamanho da caixa para o eixo Z
+out = docked_ligante.pdbqt #Nome do arquivo de saída com as poses do docking
+log = docked.log #Arquivo de log com informações da saída do docking
+num_modes = 10 #Quantidade de poses
+```
+**Center_x**, **center_y** e **center_z** são as coordenadas do centro de massa do ligante calculados anteriormente no Pymol. Isso quer dizer que o programa terá sua “região de busca” centrada nessas coordenadas. Para delimitar uma região que compreenda parte da proteína ou um sítio de interesse temos os parâmetros size_x, size_y e size_z, que no nosso caso, estende **25 Å** para cada eixo desse ponto formando uma caixa cúbica nessa região da proteína. A região para docking será então:
+
+<p align="center">
+  <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem24.png" width="50%" height="50%"/>
+</p>
+
+9) Vamos criar o arquivo `config.txt` usando o programa **Vi**:
+
+```
+vi config.txt
+```
+
+Para entrar em modo de edição temos que apertar a **letra I** no teclado. Vai aparecer `--INSERT--` no canto inferior da tela. Copie (ou digite) as informações anteriores. Para copiar **Ctrl+C** da linha receptor até a linha **num_modes**, para colar clicar com o direito do mouse.
+
+<p align="center">
+  <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem25.png" width="50%" height="50%"/>
+</p>
+
+Para salvar, temos que sair do modo de inserção com **ESC** e depois digitar **:** (**Shift+:**) e **wq**.
+
+10) Agora que temos todos os arquivos necessário, podemos rodar o Vina. Utilizamos o comando:
+
+```
+vina config config.txt
+```
+A seguinte tela vai aparecer:
+
+<p align="center">
+  <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem26.png" width="50%" height="50%"/>
+</p>
+
+**OBS.**: O programa Vina é aleatório e a cada rodada ele escolhe um número aleatório, dado pelo parâmetro chamado seed. Portanto, os resultados podem ser diferentes em cada rodada.
+
+11) Pronto! Já temos os modos calculados pelo **Vina**.
+Para verificar os resultados, vamos abrir o arquivo docked_ligante.pdbqt pelo PyMOL, junto com o ligante cristalográfico **ligante.pdb**.
+No PyMOL vamos em **File > Open** navegar até a pasta onde estão os arquivos:
+
+<p align="center">
+  <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem27.png" width="50%" height="50%"/>
+</p>
+
+Caso o arquivo PDBQT não aparecer, mude o Tipo para All Files. E selecione os arquivos.
+As poses abrem todos juntas na visualização docked_ligante.pdbqt. Para ir passando por elas clique no botão `>` no canto direito inferior.
+
+<p align="center">
+  <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem28.png" width="50%" height="50%"/>
+</p>
+
+12) Olhando todas as **poses**, a que mais se aproximou do ligante cristalográfico foi a primeira (melhor valor de pontuação **-8.7 kcal/mol**). Ou seja, temos aqui um exemplo de sucesso no **re-docking**, onde o programa encontra a pose cristalográfica e ranqueai como sendo o melhor de todos os modos calculados.
+
+13) Para confirmarmos o sucesso do **re-docking**, calculamos o valor de RMSD das primeiras poses. Se o valor do RMSD estiver abaixo de 2.0 Ǻ para a primeira pose, temos um sucesso tanto da função de pontuação quando do algoritmo de busca. Porém, se a primeira pose estiver acima de 2.0 Ǻ, enquanto as poses de colocação próxima possuírem RMSD abaixo, temos uma falha na pontuação.
+Voltando ao **TERMINAL**, ou seja, **fora do PyMOL**. Vamos primeiro separar cada uma das poses com o programa **vina_split**:
+
+```
+vina_split input docked_ligante.pdbqt
+```
+Vamos abrir os arquivos **ligante.pdbqt** e o arquivo **docked_ligante_ligand_01.pdbqt** no **PyMOL**. Podemos utilizar o seguinte comando:
+
+```
+align docked_ligante_ligand_01, ligante, cycles=0, transform=0
+```
+
+<p align="center">
+  <img src="https://github.com/bm-silva/tutorial_docking_vina/blob/main/imagens/imagem29.png" width="50%" height="50%"/>
+</p>
+
+**OBS.**: A verificação de RMSD só pode ser feita quando temos um ligante cristal para comparar. Em um experimento de docking com ligantes novos esse parâmetro não pode ser calculado. Porém, as interações formadas entre proteína e ligante podem (e devem) ser analisadas e exploradas.
